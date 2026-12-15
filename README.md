@@ -30,3 +30,11 @@ Track bundled synthetic fixtures and code; never commit the working cache, crede
 virtual environments, or LMS materials. Dependency installation may require internet;
 the lab data path does not. The separate optional integration script needs a fresh
 `nyc_taxi_lab03_test` database. No real TLC data or full historical archive is required.
+
+## Lab 03 Results
+- Unit tests: 9 passing.
+- Incremental load: Jan/Feb/Mar loaded; unchanged reruns SKIP; corrected January REPLACEd.
+- Failure test: simulated failure after DELETE rolled back; previous data and checksum preserved; failure logged.
+- Final taxi state: 3 months loaded, 6 trips, 103.00 total fares.
+- dbt: build passed; raw, fct_trips and daily report all reconcile (6 trips / 103.00).
+- CDC: insert/update/delete applied; rollback verified; replay idempotent; checkpoint = 6; source and target match.
